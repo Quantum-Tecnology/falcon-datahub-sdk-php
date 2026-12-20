@@ -27,9 +27,11 @@ final class AiResource extends AbstractResource
      * `$messages` segue o formato da OpenAI:
      *   [['role' => 'system'|'user'|'assistant', 'content' => '...'], ...]
      *
-     * `$model` aceita os nomes LÓGICOS — `falcon-fast` (responde em segundos)
-     * ou `falcon-quality` (escreve melhor, demora um pouco mais). Nunca peça o
-     * nome físico do modelo: ele muda quando trocamos o motor, e o lógico não.
+     * `$model` é o NOME REAL do modelo, um dos que `models()` lista (ex.:
+     * `gemma4:12b`). Sem ele (`null`, o padrão) o servidor usa o modelo
+     * padrão — o jeito mais seguro, porque a lista muda quando o modelo é
+     * trocado. Os nomes antigos `falcon-quality` e `falcon-fast` continuam
+     * aceitos pelo servidor.
      *
      * ## Quanto isso demora, e o que fazer a respeito
      *
@@ -58,13 +60,15 @@ final class AiResource extends AbstractResource
      * @param array<int, array{role: string, content: string}> $messages
      * @param array<string, mixed>                             $options `max_tokens` (padrão 2000, teto 4096), `temperature`
      */
-    public function chat(array $messages, string $model = 'falcon-quality', array $options = []): ApiResponse
+    public function chat(array $messages, ?string $model = null, array $options = []): ApiResponse
     {
-        return $this->post('private/v1/ai/chat/completions', [
-            'model'    => $model,
-            'messages' => $messages,
-            ...$options,
-        ]);
+        $payload = ['messages' => $messages, ...$options];
+
+        if (null !== $model && '' !== $model) {
+            $payload = ['model' => $model, ...$payload];
+        }
+
+        return $this->post('private/v1/ai/chat/completions', $payload);
     }
 
     /**
@@ -73,7 +77,7 @@ final class AiResource extends AbstractResource
      * `$system` é a instrução de comportamento ("responda em português, seja
      * breve"); `$prompt` é a pergunta em si.
      */
-    public function ask(string $prompt, ?string $system = null, string $model = 'falcon-quality'): ApiResponse
+    public function ask(string $prompt, ?string $system = null, ?string $model = null): ApiResponse
     {
         $messages = [];
 
@@ -86,7 +90,7 @@ final class AiResource extends AbstractResource
         return $this->chat($messages, $model);
     }
 
-    /** Modelos lógicos que a API aceita hoje. */
+    /** Modelos que a API oferece hoje, pelo nome real (o padrão do chat primeiro). */
     public function models(): ApiResponse
     {
         return $this->get('private/v1/ai/models');
