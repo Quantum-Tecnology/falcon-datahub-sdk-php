@@ -91,19 +91,20 @@ echo $r->data['choices'][0]['message']['content'];
 $r = Falcon::ai()->chat([
     ['role' => 'system', 'content' => 'Responda em portugues, seja breve.'],
     ['role' => 'user',   'content' => 'O que e NCM?'],
-], 'falcon-fast');
+], 'qwen3.5:9b');   // opcional: sem o modelo, vale o padrao
 
 // Quanto custou
 $r->data['usage']['prompt_tokens'];      // entrada
 $r->data['usage']['completion_tokens'];  // saida
 
-// Modelos aceitos
+// Modelos oferecidos, pelo nome real (o padrao primeiro)
 Falcon::ai()->models();
 ```
 
-**Modelo pelo nome logico**, nunca pelo fisico: `falcon-fast` responde em
-segundos, `falcon-quality` escreve melhor. O modelo real por tras pode mudar
-sem aviso — o nome logico continua valendo.
+**Modelo pelo nome real**, um dos que `models()` lista (por exemplo
+`gemma4:12b`, o padrao, ou `qwen3.5:9b`, mais rapido). Sem `$model`, o servidor
+usa o padrao. E o mais seguro, porque a lista muda quando o modelo e trocado.
+Os nomes antigos `falcon-quality` e `falcon-fast` continuam aceitos.
 
 #### ⚠️ Timeout: use 120s, nao 30s
 
@@ -137,7 +138,7 @@ limite certo depende de onde a resposta vai aparecer:
 | Analise / relatorio | 2000-4096 | o teto existe para isso |
 
 ```php
-Falcon::ai()->chat($messages, 'falcon-quality', ['max_tokens' => 800]);
+Falcon::ai()->chat($messages, null, ['max_tokens' => 800]);
 ```
 
 ⚠️ **Baixo demais devolve resposta VAZIA.** Modelo de reasoning gasta a cota
