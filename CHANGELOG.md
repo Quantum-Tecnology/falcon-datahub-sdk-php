@@ -14,6 +14,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## [Não lançado]
 
+## [1.11.0] - 2026-12-31
+
 ### Corrigido
 
 - 📖 **README: o `baseUrl` dos exemplos apontava para o site, não para a API.** `https://datahub.falcon-server.com.br` responde 404 nas consultas; quem copiava o exemplo não conseguia usar. O endereço certo é `https://datahub-api.falcon-server.com.br`. O antigo `https://beta.falcon-server.com.br/data-hub` continua funcionando: quem já usa não precisa mudar nada.
@@ -24,7 +26,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 #### ⚠️ Requer atenção
 
-- Compatível com 1.x: nenhuma chamada existente quebra. Versão sugerida: **1.11.0**. Lembre de atualizar o Packagist à mão depois da tag.
+- Compatível com 1.x: nenhuma chamada existente quebra.
 
 ## [1.10.0] - 2026-11-03
 
