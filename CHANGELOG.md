@@ -14,6 +14,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## [Não lançado]
 
+### Corrigido
+
+- 📖 **README: o `baseUrl` dos exemplos apontava para o site, não para a API.** `https://datahub.falcon-server.com.br` responde 404 nas consultas; quem copiava o exemplo não conseguia usar. O endereço certo é `https://datahub-api.falcon-server.com.br`. O antigo `https://beta.falcon-server.com.br/data-hub` continua funcionando: quem já usa não precisa mudar nada.
+
 ### Alterado
 
 - 🏷️ **IA: `chat()` e `ask()` não fixam mais o modelo.** O parâmetro `$model` passa de `string = 'falcon-quality'` para `?string = null`. Sem ele, o corpo vai sem o campo `model` e o servidor usa o modelo padrão, o mesmo que `falcon-quality` usava. A API passou a listar e responder pelo **nome real** do modelo (`gemma4:12b`, `qwen3.5:9b`), e um apelido fixado no SDK escondia isso. Quem passa um modelo continua funcionando, inclusive com os nomes antigos `falcon-quality`/`falcon-fast`, que o servidor ainda aceita. README e docblocks passam a usar os nomes reais.

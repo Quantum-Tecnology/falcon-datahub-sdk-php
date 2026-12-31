@@ -23,7 +23,7 @@ use QuantumTecnology\FalconDataHub\Falcon;
 use QuantumTecnology\FalconDataHub\FalconConfig;
 
 Falcon::configure(new FalconConfig(
-    baseUrl: 'https://datahub.falcon-server.com.br',
+    baseUrl: 'https://datahub-api.falcon-server.com.br',
     token: 'fdx_xxxxxxxx_...', // criada no painel, em Chaves de API
 ));
 ```
@@ -38,7 +38,7 @@ A chave `fdx_` é o jeito certo de um **sistema** falar com o DataHub: uma por s
 
 ```php
 Falcon::configure(FalconConfig::withCredentials(
-    baseUrl: 'https://datahub.falcon-server.com.br',
+    baseUrl: 'https://datahub-api.falcon-server.com.br',
     email: 'usuario@exemplo.com',
     password: 'sua-senha',
 ));
@@ -50,7 +50,7 @@ O SDK faz login automaticamente e cacheia o token em memoria. Se o token expirar
 
 ```php
 Falcon::configure(new FalconConfig(
-    baseUrl: 'https://datahub.falcon-server.com.br',
+    baseUrl: 'https://datahub-api.falcon-server.com.br',
     token: 'seu-token',
     timeout: 30,          // Timeout da requisicao em segundos
     connectTimeout: 10,   // Timeout de conexao em segundos
@@ -67,7 +67,7 @@ Falcon::configure(new FalconConfig(
 use QuantumTecnology\FalconDataHub\FalconClient;
 
 $client = new FalconClient(new FalconConfig(
-    baseUrl: 'https://datahub.falcon-server.com.br',
+    baseUrl: 'https://datahub-api.falcon-server.com.br',
     token: 'seu-token',
 ));
 
@@ -114,7 +114,7 @@ alguns segundos antes de a resposta comecar).
 
 ```php
 Falcon::configure(new FalconConfig(
-    baseUrl: 'https://beta.falcon-server.com.br/data-hub',
+    baseUrl: 'https://datahub-api.falcon-server.com.br',
     email: '...', password: '...',
     timeout: 120,   // <- o padrao de 30s NAO basta para IA
 ));
@@ -445,7 +445,7 @@ $cache = new \Symfony\Component\Cache\Psr16Cache(
 );
 
 Falcon::configure(new FalconConfig(
-    baseUrl: 'https://datahub.falcon-server.com.br',
+    baseUrl: 'https://datahub-api.falcon-server.com.br',
     email: 'usuario@exemplo.com',
     password: 'senha',
     cache: $cache,
